@@ -1,0 +1,186 @@
+{
+  "dataset": {
+    "ratings": 1109521,
+    "users": 154813,
+    "items": 47607
+  },
+  "config": {
+    "K": 10,
+    "relevant_threshold": 4.0,
+    "n_candidates": 50,
+    "als": {
+      "rank": 3,
+      "maxIter": 10,
+      "regParam": 0.5,
+      "seed": 42
+    },
+    "lambda_user": 10.0,
+    "lambda_item": 10.0
+  },
+  "experiments": {
+    "per_user_time_based": {
+      "split": {
+        "strategy": "per-user time-based",
+        "ratio": 0.8,
+        "train_rows": 834816,
+        "test_rows_raw": 274705,
+        "test_rows_evaluated": 272522,
+        "cold_start_rows_dropped": 2183,
+        "cold_start_users": 0,
+        "cold_start_items": 354,
+        "median_train_history_of_test_users": 4.0,
+        "test_users": 154269,
+        "ranking_eval_users_sampled": 19780,
+        "ranking_eval_users_total": 154269
+      },
+      "models": {
+        "Global Mean": {
+          "rmse": 1.262,
+          "mae": 0.997,
+          "training_seconds": 3.6,
+          "mu": 4.2264,
+          "ranking": {
+            "note": "mọi sản phẩm cùng điểm nên không tạo được thứ hạng"
+          }
+        },
+        "Bias-only": {
+          "rmse": 1.1842,
+          "mae": 0.8889,
+          "training_seconds": 9.5,
+          "lambda_user": 10.0,
+          "lambda_item": 10.0,
+          "ranking": {
+            "precision_at_10": 0.000217,
+            "recall_at_10": 0.001523,
+            "total_hits": 37,
+            "users_evaluated": 17074,
+            "user_coverage": 1.1585,
+            "catalog_coverage": 0.0003,
+            "distinct_items_recommended": 13
+          }
+        },
+        "Plain ALS": {
+          "rmse": 1.3641,
+          "mae": 1.1273,
+          "training_seconds": 11.9,
+          "rank": 3,
+          "maxIter": 10,
+          "regParam": 0.5,
+          "seed": 42,
+          "ranking": {
+            "precision_at_10": 2.3e-05,
+            "recall_at_10": 0.000234,
+            "total_hits": 4,
+            "users_evaluated": 17074,
+            "user_coverage": 1.1585,
+            "catalog_coverage": 0.0037,
+            "distinct_items_recommended": 176
+          }
+        },
+        "Bias + ALS residual": {
+          "rmse": 1.1913,
+          "mae": 0.8905,
+          "training_seconds": 14.4,
+          "rank": 3,
+          "maxIter": 10,
+          "regParam": 0.5,
+          "seed": 42,
+          "lambda_user": 10.0,
+          "lambda_item": 10.0,
+          "ranking": {
+            "precision_at_10": 0.000187,
+            "recall_at_10": 0.00124,
+            "total_hits": 32,
+            "users_evaluated": 17074,
+            "user_coverage": 1.1585,
+            "catalog_coverage": 0.0064,
+            "distinct_items_recommended": 303
+          }
+        }
+      }
+    },
+    "global_time_based": {
+      "split": {
+        "strategy": "global time-based",
+        "ratio": 0.8,
+        "cutoff_timestamp": 1476576000,
+        "cutoff_date": "2016-10-16",
+        "train_rows": 888060,
+        "test_rows_raw": 221461,
+        "test_rows_evaluated": 164025,
+        "cold_start_rows_dropped": 57436,
+        "cold_start_users": 7396,
+        "cold_start_items": 896,
+        "median_train_history_of_test_users": 4.0,
+        "test_users": 69784,
+        "ranking_eval_users_sampled": 19964,
+        "ranking_eval_users_total": 69784
+      },
+      "models": {
+        "Global Mean": {
+          "rmse": 1.2783,
+          "mae": 1.0126,
+          "training_seconds": 1.5,
+          "mu": 4.2196,
+          "ranking": {
+            "note": "mọi sản phẩm cùng điểm nên không tạo được thứ hạng"
+          }
+        },
+        "Bias-only": {
+          "rmse": 1.2239,
+          "mae": 0.9156,
+          "training_seconds": 6.3,
+          "lambda_user": 10.0,
+          "lambda_item": 10.0,
+          "ranking": {
+            "precision_at_10": 0.000238,
+            "recall_at_10": 0.000973,
+            "total_hits": 41,
+            "users_evaluated": 17250,
+            "user_coverage": 1.1573,
+            "catalog_coverage": 0.0003,
+            "distinct_items_recommended": 12
+          }
+        },
+        "Plain ALS": {
+          "rmse": 1.4679,
+          "mae": 1.1836,
+          "training_seconds": 13.1,
+          "rank": 3,
+          "maxIter": 10,
+          "regParam": 0.5,
+          "seed": 42,
+          "ranking": {
+            "precision_at_10": 9.3e-05,
+            "recall_at_10": 0.000504,
+            "total_hits": 16,
+            "users_evaluated": 17250,
+            "user_coverage": 1.1573,
+            "catalog_coverage": 0.0037,
+            "distinct_items_recommended": 177
+          }
+        },
+        "Bias + ALS residual": {
+          "rmse": 1.2322,
+          "mae": 0.9186,
+          "training_seconds": 17.6,
+          "rank": 3,
+          "maxIter": 10,
+          "regParam": 0.5,
+          "seed": 42,
+          "lambda_user": 10.0,
+          "lambda_item": 10.0,
+          "ranking": {
+            "precision_at_10": 0.000209,
+            "recall_at_10": 0.000816,
+            "total_hits": 36,
+            "users_evaluated": 17250,
+            "user_coverage": 1.1573,
+            "catalog_coverage": 0.0056,
+            "distinct_items_recommended": 265
+          }
+        }
+      }
+    }
+  }
+}

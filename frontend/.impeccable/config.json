@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-09-28T03:00:32.754Z",
+        "reason": "user-supplied Overview mockup explicitly uses a gradient span on the hero headline"
+      }
+    ]
+  }
+}

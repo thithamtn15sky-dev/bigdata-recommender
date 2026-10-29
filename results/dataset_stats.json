@@ -1,0 +1,99 @@
+{
+  "raw": {
+    "ratings": 10063255,
+    "users": 6211701,
+    "items": 589534,
+    "avg_rating": 3.933553308546787
+  },
+  "duplicates": {
+    "dup_pairs": 28250,
+    "dup_rows_removed": 29215,
+    "pairs_with_conflicting_rating": 1724,
+    "same_timestamp_conflicting_rating": 657
+  },
+  "after_dedup": {
+    "ratings": 10034040,
+    "users": 6211701,
+    "items": 589534,
+    "avg_rating": 3.93354441481198
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "before": 10034040,
+      "after": 1445067
+    },
+    {
+      "iteration": 2,
+      "before": 1445067,
+      "after": 1161344
+    },
+    {
+      "iteration": 3,
+      "before": 1161344,
+      "after": 1118919
+    },
+    {
+      "iteration": 4,
+      "before": 1118919,
+      "after": 1111020
+    },
+    {
+      "iteration": 5,
+      "before": 1111020,
+      "after": 1109749
+    },
+    {
+      "iteration": 6,
+      "before": 1109749,
+      "after": 1109529
+    },
+    {
+      "iteration": 7,
+      "before": 1109529,
+      "after": 1109521
+    },
+    {
+      "iteration": 8,
+      "before": 1109521,
+      "after": 1109521
+    }
+  ],
+  "final": {
+    "ratings": 1109521,
+    "users": 154813,
+    "items": 47607,
+    "avg_rating": 4.222218416776249,
+    "sparsity_pct": 99.9849,
+    "min_ratings_per_user": 5,
+    "max_ratings_per_user": 331,
+    "avg_ratings_per_user": 7.1668,
+    "min_ratings_per_item": 5,
+    "max_ratings_per_item": 1662,
+    "avg_ratings_per_item": 23.3058,
+    "timestamp_min": 1035331200,
+    "timestamp_max": 1538438400,
+    "rating_distribution": {
+      "1.0": {
+        "count": 79950,
+        "pct": 7.2058
+      },
+      "2.0": {
+        "count": 56168,
+        "pct": 5.0624
+      },
+      "3.0": {
+        "count": 96667,
+        "pct": 8.7125
+      },
+      "4.0": {
+        "count": 181327,
+        "pct": 16.3428
+      },
+      "5.0": {
+        "count": 695409,
+        "pct": 62.6765
+      }
+    }
+  }
+}

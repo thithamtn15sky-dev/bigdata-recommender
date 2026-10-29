@@ -1,0 +1,15 @@
+# ============================================================================
+#  RẤT QUAN TRỌNG: không để dataset lọt vào build context.
+#  data/ hiện nặng ~465 MB; nếu không loại trừ, mỗi lần build Docker sẽ phải
+#  gửi toàn bộ chỗ đó cho daemon, vừa chậm vừa có nguy cơ bị COPY vào image.
+#  (Build context đã là ./docker nên data/ vốn đã nằm ngoài, đây là lớp chặn
+#   thứ hai phòng khi context bị đổi.)
+# ============================================================================
+data/
+results/
+notebooks/
+.git/
+*.csv
+*.tar.gz
+__pycache__/
+.DS_Store

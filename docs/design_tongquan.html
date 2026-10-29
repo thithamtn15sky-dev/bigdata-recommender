@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"tertiary-fixed-dim":"#6bd8cb","on-secondary-fixed":"#0f0069","surface-tint":"#0053db","outline-variant":"#c3c6d7","secondary-fixed":"#e2dfff","on-tertiary-container":"#b3fff3","tertiary-fixed":"#89f5e7","surface":"#faf8ff","primary-container":"#2563eb","inverse-surface":"#283044","surface-container-highest":"#dae2fd","on-primary-fixed-variant":"#003ea8","on-error-container":"#93000a","error-container":"#ffdad6","on-secondary":"#ffffff","on-secondary-fixed-variant":"#3323cc","secondary":"#4b41e1","tertiary":"#006058","primary":"#004ac6","outline":"#737686","surface-container-high":"#e2e7ff","surface-container":"#eaedff","on-surface":"#131b2e","on-tertiary-fixed-variant":"#005049","surface-container-lowest":"#ffffff","on-surface-variant":"#434655","on-tertiary":"#ffffff","background":"#faf8ff","on-primary":"#ffffff","primary-fixed":"#dbe1ff","on-primary-container":"#eeefff","on-tertiary-fixed":"#00201d","surface-container-low":"#f2f3ff","secondary-fixed-dim":"#c3c0ff","on-error":"#ffffff","surface-bright":"#faf8ff","inverse-primary":"#b4c5ff","primary-fixed-dim":"#b4c5ff","tertiary-container":"#007b71","on-background":"#131b2e","surface-dim":"#d2d9f4","error":"#ba1a1a","secondary-container":"#645efb","on-primary-fixed":"#00174b","on-secondary-container":"#fffbff","surface-variant":"#dae2fd","inverse-on-surface":"#eef0ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-2xl":"2.5rem","space-2xs":"0.125rem","space-md":"0.875rem","margin-mobile":"1rem","space-lg":"1.25rem","margin":"1.5rem","gutter-lg":"1.5rem","gutter":"1rem","space-xs":"0.25rem","space-xl":"1.75rem"},"fontFamily":{"label-sm":["Inter"],"headline-md":["Inter"],"display-hero":["Inter"],"body-sm":["Inter"],"label-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Inter"],"body-lg":["Inter"],"headline-sm":["Inter"],"data-metric":["Inter"],"label-md":["Inter"],"display-hero-mobile":["Inter"]},"fontSize":{"label-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"500"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-hero":["40px",{"lineHeight":"48px","letterSpacing":"-0.025em","fontWeight":"800"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"label-lg":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"600"}],"body-md":["13px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["26px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["15px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"data-metric":["22px",{"lineHeight":"28px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["11px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"display-hero-mobile":["30px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}}</script></head><body class="min-h-screen bg-gradient-to-br from-[#eef4ff] via-[#f4f8ff] to-[#e9f0fc] font-body-md text-on-surface antialiased selection:bg-primary selection:text-on-primary"><aside class="fixed left-0 top-0 h-full w-64 z-50 flex flex-col bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(31,38,135,0.07)]"><div class="h-16 px-space-md flex items-center gap-space-sm bg-surface-container-lowest/40 backdrop-blur-md"><img alt="Recommender System Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VEJKiwM_1ym7oWvVY2CfnhlE-LBULgJtrL11n53PieGOWusNretvPJxILYwF65VLRMUiub0eKUN5P_JmsEYmKFitHWzbwl8OkdpLnc9k4GLcJb-FFvaJJ0VXgkIKbSAVr308JV9nZCw8miOImmNCKAQB66TJdmJ4kQKisbhSMjbehmHyyU0wRNNSp8uvcbhCJB_PDUEOwKTc0U5fY3Y7PLsXfT87ptnEzmfeMqfovKqPkwGsvjwmc0Rzf_"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate tracking-tight">Recommender</span><span class="font-label-sm text-label-sm text-primary truncate uppercase tracking-wider font-semibold">v2.4 Spark ALS</span></div></div><div class="flex-1 overflow-y-auto px-space-sm py-space-md space-y-space-xs"><div class="px-space-sm pb-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Navigation Core</div><nav class="space-y-space-xs" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_14px_rgba(37,99,235,0.3)]"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl transition-all group bg-primary text-on-primary font-semibold shadow-[0_4px_14px_rgba(37,99,235,0.3)]" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px] transition-transform group-hover:scale-110">dashboard</span><span>Overview</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="dataset" href="#"><span class="material-symbols-outlined text-[20px] transition-transform group-hover:scale-110">database</span><span>Dataset</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="pipeline" href="#"><span class="material-symbols-outlined text-[20px] transition-transform group-hover:scale-110">alt_route</span><span>Data Pipeline</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="model-results" href="#"><span class="material-symbols-outlined text-[20px] transition-transform group-hover:scale-110">memory</span><span>Model & Results</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="top-k" href="#"><span class="material-symbols-outlined text-[20px] transition-transform group-hover:scale-110">stars</span><span>Top-K Recommendation</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="user-demo" href="#"><span class="material-symbols-outlined text-[20px] transition-transform group-hover:scale-110">group</span><span>User Demo</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="performance" href="#"><span class="material-symbols-outlined text-[20px] transition-transform group-hover:scale-110">speed</span><span>Training Performance</span></a></nav></div><div class="p-space-sm space-y-space-sm bg-surface-container-lowest/60 backdrop-blur-md"><div class="px-space-sm py-space-xs rounded-xl bg-surface-container flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="h-2 w-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-semibold">Cluster Online</span></div><span class="font-label-sm text-label-sm text-tertiary font-medium">Spark 3.4</span></div><nav class="space-y-space-2xs" data-active-classes="bg-primary text-on-primary font-semibold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Cluster Settings</span></a></nav><div class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-xl bg-surface-container-low"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md text-on-surface font-semibold truncate">Telemetry Operator</span><span class="font-label-sm text-label-sm text-outline truncate">Amazon Review Pod</span></div><span class="material-symbols-outlined text-outline text-[18px]">expand_more</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/70 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><img alt="Recommender System Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VEJKiwM_1ym7oWvVY2CfnhlE-LBULgJtrL11n53PieGOWusNretvPJxILYwF65VLRMUiub0eKUN5P_JmsEYmKFitHWzbwl8OkdpLnc9k4GLcJb-FFvaJJ0VXgkIKbSAVr308JV9nZCw8miOImmNCKAQB66TJdmJ4kQKisbhSMjbehmHyyU0wRNNSp8uvcbhCJB_PDUEOwKTc0U5fY3Y7PLsXfT87ptnEzmfeMqfovKqPkwGsvjwmc0Rzf_"/><div class="hidden sm:flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant"><span class="font-semibold text-primary uppercase tracking-wide">Workspace</span><span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span><span class="px-space-sm py-space-2xs rounded-full bg-surface-container text-on-surface font-medium">Amazon Cell Phones Reviews 2018</span></div></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center gap-space-xs px-space-sm py-space-2xs rounded-lg bg-surface-container"><span class="material-symbols-outlined text-tertiary text-[16px]">bolt</span><span class="font-label-sm text-label-sm text-outline">Latency:</span><span class="font-label-sm text-label-sm text-on-surface font-bold">18ms</span></div><div class="hidden xl:flex items-center gap-space-xs font-label-sm text-label-sm text-outline"><span class="material-symbols-outlined text-[16px]">schedule</span><span>Last updated: 2025-06-10</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16"><div class="w-full px-space-lg py-space-lg"><div class="w-full rounded-3xl bg-surface-container-lowest/50 backdrop-blur-md shadow-[0_8px_32px_-4px_rgba(37,99,235,0.06),0_2px_8px_-2px_rgba(15,23,42,0.04)] p-space-lg"><div class="flex flex-col w-full space-y-space-xl">
+<!-- Hero Glass Banner: Overview & Executive Summary -->
+<div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-surface-container-lowest/90 via-surface-container-low/75 to-surface-container-high/50 backdrop-blur-2xl p-space-xl sm:p-space-2xl shadow-[0_16px_40px_-12px_rgba(37,99,235,0.08),0_2px_8px_-2px_rgba(19,27,46,0.04)]">
+<!-- Ambient Liquid Glow Elements -->
+<div class="pointer-events-none absolute -right-16 -top-24 h-96 w-96 rounded-full bg-gradient-to-br from-primary-fixed/60 via-surface-container-highest/40 to-transparent blur-3xl"></div>
+<div class="pointer-events-none absolute -bottom-20 left-1/3 h-72 w-72 rounded-full bg-secondary-fixed/40 blur-2xl"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-2xl">
+<!-- Left Editorial Column -->
+<div class="max-w-2xl space-y-space-md">
+<!-- Pill Label Badge -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-2xs rounded-full bg-primary-fixed/80 backdrop-blur-md shadow-sm">
+<span class="flex h-2 w-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold text-on-primary-fixed-variant">Big Data Project</span>
+</div>
+<!-- Hero Headline -->
+<h1 class="font-display-hero text-display-hero text-on-surface tracking-tight leading-tight">
+          Product Recommendation <br/>
+<span class="bg-gradient-to-r from-primary via-primary-container to-secondary bg-clip-text text-transparent">
+            Analytics Dashboard
+          </span>
+</h1>
+<!-- Executive Subtitle -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+          Explore large-scale Amazon cellular review telemetry, PySpark distributed matrix factorization pipelines, and real-time personalized Top-K recommendation inference.
+        </p>
+<!-- CTA & Quick Metadata Row -->
+<div class="pt-space-sm flex flex-wrap items-center gap-space-md">
+<a class="inline-flex items-center gap-space-sm px-space-lg py-space-md rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-semibold shadow-[0_8px_20px_rgba(37,99,235,0.32)] transition-all hover:bg-primary-container hover:shadow-[0_12px_28px_rgba(37,99,235,0.42)] active:scale-95 group" data-path="dataset" href="#">
+<span>Explore Dashboard</span>
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+<div class="flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container/60 backdrop-blur-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-tertiary">verified</span>
+<span class="font-label-sm text-label-sm font-medium">Amazon Reviews 2018 (5-Core Iterated)</span>
+</div>
+</div>
+</div>
+<!-- Right 3D Visual Glass Graphic Artifact -->
+<div class="relative flex-shrink-0 w-full lg:w-96 flex items-center justify-center">
+<!-- Frosted layered visual composition representing 3D Glass Chart & Recommender Engine -->
+<div class="relative w-80 h-72 sm:w-88 sm:h-80 rounded-2xl bg-surface-container-lowest/80 backdrop-blur-xl p-space-lg shadow-[0_20px_50px_rgba(37,99,235,0.12)] flex flex-col justify-between">
+<!-- Top Floating Glass Pill -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs px-space-sm py-space-2xs rounded-lg bg-surface-container-high/80">
+<span class="material-symbols-outlined text-primary text-[16px]">insights</span>
+<span class="font-label-sm text-label-sm font-semibold text-primary">Inference Engine</span>
+</div>
+<span class="flex items-center gap-space-2xs font-label-sm text-label-sm text-outline">
+<span class="h-1.5 w-1.5 rounded-full bg-tertiary"></span>
+              99.98% Sparse Matrix
+            </span>
+</div>
+<!-- Stylized Algorithmic Bar Chart SVG -->
+<div class="my-space-md flex items-end justify-between h-36 px-space-sm bg-gradient-to-t from-surface-container/40 to-transparent rounded-xl">
+<!-- Bar 1 -->
+<div class="flex flex-col items-center gap-space-xs w-10">
+<span class="font-label-sm text-[9px] text-outline">1★</span>
+<div class="w-full bg-primary-fixed rounded-t-lg transition-all hover:bg-primary" style="height: 28px;"></div>
+</div>
+<!-- Bar 2 -->
+<div class="flex flex-col items-center gap-space-xs w-10">
+<span class="font-label-sm text-[9px] text-outline">2★</span>
+<div class="w-full bg-primary-fixed rounded-t-lg transition-all hover:bg-primary" style="height: 20px;"></div>
+</div>
+<!-- Bar 3 -->
+<div class="flex flex-col items-center gap-space-xs w-10">
+<span class="font-label-sm text-[9px] text-outline">3★</span>
+<div class="w-full bg-primary-fixed-dim rounded-t-lg transition-all hover:bg-primary" style="height: 38px;"></div>
+</div>
+<!-- Bar 4 -->
+<div class="flex flex-col items-center gap-space-xs w-10">
+<span class="font-label-sm text-[9px] text-outline">4★</span>
+<div class="w-full bg-primary-container/70 rounded-t-lg transition-all hover:bg-primary" style="height: 64px;"></div>
+</div>
+<!-- Bar 5 (Dominant) -->
+<div class="flex flex-col items-center gap-space-xs w-10">
+<span class="font-label-sm text-[9px] text-primary font-bold">5★</span>
+<div class="w-full bg-gradient-to-t from-primary to-secondary rounded-t-lg shadow-[0_4px_12px_rgba(37,99,235,0.4)]" style="height: 110px;"></div>
+</div>
+</div>
+<!-- Mini Glass Floating Card Floating Overlay -->
+<div class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-lowest/90 backdrop-blur-md shadow-md">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">shopping_cart_checkout</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Latent Factor K=10</span>
+<span class="font-label-sm text-label-sm text-outline truncate">Spark ALS Factorization Run</span>
+</div>
+<span class="px-space-xs py-space-2xs rounded-md bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold">
+              Rank 10
+            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 4 Primary KPI Glass Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-lg">
+<!-- KPI 1: Ratings -->
+<div class="flex flex-col justify-between p-space-lg rounded-2xl bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_8px_24px_-4px_rgba(37,99,235,0.06)] transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Ratings Processed</span>
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">reviews</span>
+</div>
+</div>
+<div class="my-space-sm">
+<span class="font-display-hero text-display-hero text-on-surface tracking-tight font-extrabold">1,109,521</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+          +89.9% Cleaned
+        </span>
+<span class="font-label-sm text-label-sm text-outline">from 10.06M raw</span>
+</div>
+</div>
+<!-- KPI 2: Active Users -->
+<div class="flex flex-col justify-between p-space-lg rounded-2xl bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_8px_24px_-4px_rgba(37,99,235,0.06)] transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Qualified Users</span>
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[16px]">group</span>
+</div>
+</div>
+<div class="my-space-sm">
+<span class="font-display-hero text-display-hero text-on-surface tracking-tight font-extrabold">154,813</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">check</span>
+          ≥ 5 interactions
+        </span>
+<span class="font-label-sm text-label-sm text-outline">7.17 avg ratings</span>
+</div>
+</div>
+<!-- KPI 3: Unique Items -->
+<div class="flex flex-col justify-between p-space-lg rounded-2xl bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_8px_24px_-4px_rgba(37,99,235,0.06)] transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Catalog Items</span>
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[16px]">devices_other</span>
+</div>
+</div>
+<div class="my-space-sm">
+<span class="font-display-hero text-display-hero text-on-surface tracking-tight font-extrabold">47,607</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">hub</span>
+          Filtered 5-Core
+        </span>
+<span class="font-label-sm text-label-sm text-outline">23.3 avg per item</span>
+</div>
+</div>
+<!-- KPI 4: Mean Rating -->
+<div class="flex flex-col justify-between p-space-lg rounded-2xl bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_8px_24px_-4px_rgba(37,99,235,0.06)] transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Global Avg Rating</span>
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">grade</span>
+</div>
+</div>
+<div class="my-space-sm flex items-baseline gap-space-sm">
+<span class="font-display-hero text-display-hero text-on-surface tracking-tight font-extrabold">4.2222</span>
+<span class="font-label-sm text-label-sm text-outline">/ 5.000</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]">star_half</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-medium">62.6% 5-Star skewed</span>
+</div>
+</div>
+</div>
+<!-- 3 Project Pillars / Architecture Foundation Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Pillar 1 -->
+<div class="group relative overflow-hidden rounded-2xl bg-surface-container-lowest/80 backdrop-blur-xl p-space-lg shadow-sm hover:shadow-md transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/60 text-primary flex items-center justify-center flex-shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">local_mall</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Amazon Reviews 2018</span>
+<span class="font-label-sm text-label-sm text-outline truncate">Cell Phones & Accessories</span>
+</div>
+</div>
+<p class="mt-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        High-scale e-commerce transactional data spanning timestamps from 2002 to 2018 with rich implicit engagement signals and ratings.
+      </p>
+<div class="mt-space-md pt-space-sm flex items-center gap-space-xs font-label-sm text-label-sm text-primary font-semibold">
+<span>Dataset Explorer</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+<!-- Pillar 2 -->
+<div class="group relative overflow-hidden rounded-2xl bg-surface-container-lowest/80 backdrop-blur-xl p-space-lg shadow-sm hover:shadow-md transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed/60 text-tertiary flex items-center justify-center flex-shrink-0 group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors">
+<span class="material-symbols-outlined text-[24px]">dataset</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Spark + HDFS</span>
+<span class="font-label-sm text-label-sm text-outline truncate">Big Data Pipeline & Preprocessing</span>
+</div>
+</div>
+<p class="mt-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Distributed PySpark deduplication, conflict resolution for identical timestamps, and multi-round iterative 5-core topological reduction.
+      </p>
+<div class="mt-space-md pt-space-sm flex items-center gap-space-xs font-label-sm text-label-sm text-tertiary font-semibold">
+<span>Pipeline Stages</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+<!-- Pillar 3 -->
+<div class="group relative overflow-hidden rounded-2xl bg-surface-container-lowest/80 backdrop-blur-xl p-space-lg shadow-sm hover:shadow-md transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed/60 text-secondary flex items-center justify-center flex-shrink-0 group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined text-[24px]">model_training</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">ALS Collaborative Filtering</span>
+<span class="font-label-sm text-label-sm text-outline truncate">Machine Learning Recommendation</span>
+</div>
+</div>
+<p class="mt-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Dual paradigm formulation: Explicit rating prediction (Bias + ALS residual) alongside implicit ranking retrieval optimizing Top-K utility.
+      </p>
+<div class="mt-space-md pt-space-sm flex items-center gap-space-xs font-label-sm text-label-sm text-secondary font-semibold">
+<span>Model Performance</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Section: Two Objectives. Different Insights. -->
+<div class="p-space-xl rounded-3xl bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_8px_32px_-4px_rgba(37,99,235,0.06)] space-y-space-lg">
+<!-- Header Block -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="space-y-space-xs">
+<div class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold uppercase tracking-wider">
+          Key Takeaways
+        </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Two Objectives. Different Insights.
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-relaxed">
+          This system highlights a critical ML reality: rating prediction accuracy and item recommendation quality require fundamentally divergent architectures and metric perspectives.
+        </p>
+</div>
+<!-- Live Switcher Pill (Visual State Indicator) -->
+<div class="flex items-center gap-space-xs p-1 rounded-xl bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-lowest shadow-sm font-semibold text-primary">All Objectives</button>
+<button class="px-space-md py-space-xs rounded-lg hover:text-on-surface">RMSE Focus</button>
+<button class="px-space-md py-space-xs rounded-lg hover:text-on-surface">Top-K Ranking</button>
+</div>
+</div>
+<!-- Comparative Grid Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Objective 1 -->
+<div class="p-space-lg rounded-2xl bg-surface-container-low/70 flex flex-col justify-between space-y-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Rating Prediction</span>
+<span class="font-label-sm text-label-sm text-outline">Target: Error minimization</span>
+</div>
+</div>
+<div class="space-y-space-xs py-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Best Model:</span>
+<span class="font-label-md text-label-md font-bold text-primary">Bias-only Baseline</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">RMSE Score:</span>
+<span class="font-data-metric text-headline-sm font-bold text-on-surface">1.1842</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">MAE Score:</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">0.8809</span>
+</div>
+</div>
+<div class="p-space-xs rounded-lg bg-surface-container-high/60 text-outline font-label-sm text-label-sm">
+          A simple bias model outperforms complex matrix decomposition on pointwise RMSE.
+        </div>
+</div>
+<!-- Objective 2 -->
+<div class="p-space-lg rounded-2xl bg-surface-container-low/70 flex flex-col justify-between space-y-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">stars</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Top-K Recommendations</span>
+<span class="font-label-sm text-label-sm text-outline">Target: Ranking & Discovery</span>
+</div>
+</div>
+<div class="space-y-space-xs py-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Best Model:</span>
+<span class="font-label-md text-label-md font-bold text-secondary">Implicit ALS</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Precision@10:</span>
+<span class="font-data-metric text-headline-sm font-bold text-on-surface">0.002690</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Recall@10:</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">0.017555</span>
+</div>
+</div>
+<div class="p-space-xs rounded-lg bg-surface-container-high/60 text-outline font-label-sm text-label-sm">
+          Implicit ALS achieves 12x higher recall than explicit models for top item ranking.
+        </div>
+</div>
+<!-- Insight 3 -->
+<div class="p-space-lg rounded-2xl bg-surface-container-low/70 flex flex-col justify-between space-y-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-tertiary text-on-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Key Challenge</span>
+<span class="font-label-sm text-label-sm text-outline">Extreme Data Skew</span>
+</div>
+</div>
+<div class="space-y-space-xs py-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">5-Star Bias:</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">62.68%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sparsity Ratio:</span>
+<span class="font-data-metric text-headline-sm font-bold text-error">99.9849%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cold Start Users:</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">2,103 (0.8%)</span>
+</div>
+</div>
+<div class="p-space-xs rounded-lg bg-surface-container-high/60 text-outline font-label-sm text-label-sm">
+          Severe matrix sparsity requires strong regularization to prevent latent factor overfitting.
+        </div>
+</div>
+<!-- Actionable Next Steps -->
+<div class="p-space-lg rounded-2xl bg-gradient-to-br from-primary-fixed/40 via-surface-container-low/80 to-surface-container-lowest flex flex-col justify-between space-y-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Interactive Demo</span>
+<span class="font-label-sm text-label-sm text-outline">Per-User Feed</span>
+</div>
+</div>
+<div class="space-y-space-xs py-space-xs">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Test any test-split user ID across 154,813 customers to compare rating history against inferred top-10 recommended catalog accessories.
+          </p>
+</div>
+<a class="w-full inline-flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-primary font-label-md text-label-md font-bold shadow-sm hover:bg-primary hover:text-on-primary transition-all" data-path="user-demo" href="#">
+<span>Launch User Demo</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Bottom Fast Links & Pipeline Status Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md p-space-md rounded-2xl bg-surface-container-lowest/60 backdrop-blur-md text-on-surface-variant">
+<div class="flex items-center gap-space-sm">
+<span class="flex h-2.5 w-2.5 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Distributed Cluster:</span>
+<span class="font-label-sm text-label-sm text-outline">4 Executors (2.0 GB Memory / 4 Cores)</span>
+</div>
+<div class="flex items-center gap-space-lg font-label-sm text-label-sm">
+<a class="hover:text-primary font-medium flex items-center gap-space-2xs" data-path="pipeline" href="#">
+<span class="material-symbols-outlined text-[16px]">alt_route</span>
+        Data Pipeline
+      </a>
+<a class="hover:text-primary font-medium flex items-center gap-space-2xs" data-path="model-results" href="#">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+        Model Evaluation
+      </a>
+<a class="hover:text-primary font-medium flex items-center gap-space-2xs" data-path="performance" href="#">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+        Training Performance
+      </a>
+</div>
+</div>
+</div></div></div></main></div></body></html>

@@ -1,0 +1,341 @@
+Spark context Web UI available at http://mahout-driver:4040
+Spark context available as 'sc' (master = spark://mahout-master:7077, app id = app-20261011171024-0012).
+Spark session available as 'spark'.
+
+                _                 _
+_ __ ___   __ _| |__   ___  _   _| |_
+ '_ ` _ \ / _` | '_ \ / _ \| | | | __|
+ | | | | (_| | | | | (_) | |_| | |_
+_| |_| |_|\__,_|_| |_|\___/ \__,_|\__|  version 0.14
+
+
+
+=== RUN global__all_k100  (split=global, signal=all, k=100) ===
+train: 888060 dòng, 147417 user, 46711 item
+A = 147417 × 46711 (user có tín hiệu), 888060 tương tác tín hiệu, 16 partition
+CCO-LLR: 202.5s, nnz=3034524, item có láng giềng=46704/46711
+
+=== Chấm điểm + ghi Top-N ===
+  cco_llr: ghi xong, 147409 user có gợi ý (14.9s)
+WARN TaskSetManager: Stage 26 contains a task of very large size (16288 KB). The maximum recommended task size is 100 KB.
+  cooc_count: ghi xong, 147409 user có gợi ý (12.8s)
+ERROR TaskSchedulerImpl: Lost executor 0 on 172.18.0.5: Remote RPC client disassociated. Likely due to containers exceeding thresholds, or network issues. Check driver logs for WARN messages.
+WARN TaskSetManager: Lost task 8.0 in stage 38.0 (TID 369, 172.18.0.5, executor 0): ExecutorLostFailure (executor 0 exited caused by one of the running tasks) Reason: Remote RPC client disassociated. Likely due to containers exceeding thresholds, or network issues. Check driver logs for WARN messages.
+WARN TaskSetManager: Lost task 4.0 in stage 38.0 (TID 365, 172.18.0.5, executor 0): ExecutorLostFailure (executor 0 exited caused by one of the running tasks) Reason: Remote RPC client disassociated. Likely due to containers exceeding thresholds, or network issues. Check driver logs for WARN messages.
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_0 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_8 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_2 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_2 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_0 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_34_4 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_11 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_5 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_5 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_9 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_12 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_4 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_14 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_2 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_11 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_12 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_11 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_12 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_4 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_8 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_5 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_8 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_9 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_0 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_4 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_9 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_4 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_5 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_12 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_5 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_34_1 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_0 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_0 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_11 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_34_3 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_8 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_8 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_2 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_4 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_2 !
+WARN TaskSetManager: Lost task 4.1 in stage 38.0 (TID 374, 172.18.0.5, executor 2): FetchFailed(null, shuffleId=2, mapId=-1, reduceId=4, message=
+org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 2
+	at org.apache.spark.MapOutputTracker$$anonfun$convertMapStatuses$2.apply(MapOutputTracker.scala:882)
+	at org.apache.spark.MapOutputTracker$$anonfun$convertMapStatuses$2.apply(MapOutputTracker.scala:878)
+	at scala.collection.Iterator$class.foreach(Iterator.scala:891)
+	at scala.collection.AbstractIterator.foreach(Iterator.scala:1334)
+	at org.apache.spark.MapOutputTracker$.convertMapStatuses(MapOutputTracker.scala:878)
+	at org.apache.spark.MapOutputTrackerWorker.getMapSizesByExecutorId(MapOutputTracker.scala:691)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:49)
+	at org.apache.spark.rdd.ShuffledRDD.compute(ShuffledRDD.scala:105)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:359)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:357)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1165)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.doPut(BlockManager.scala:1091)
+	at org.apache.spark.storage.BlockManager.doPutIterator(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.getOrElseUpdate(BlockManager.scala:882)
+	at org.apache.spark.rdd.RDD.getOrCompute(RDD.scala:357)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:308)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:359)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:357)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1165)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.doPut(BlockManager.scala:1091)
+	at org.apache.spark.storage.BlockManager.doPutIterator(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.getOrElseUpdate(BlockManager.scala:882)
+	at org.apache.spark.rdd.RDD.getOrCompute(RDD.scala:357)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:308)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:90)
+	at org.apache.spark.scheduler.Task.run(Task.scala:123)
+	at org.apache.spark.executor.Executor$TaskRunner$$anonfun$10.apply(Executor.scala:408)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:1360)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:414)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+
+)
+WARN TaskSetManager: Lost task 8.1 in stage 38.0 (TID 375, 172.18.0.5, executor 2): FetchFailed(null, shuffleId=2, mapId=-1, reduceId=8, message=
+org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 2
+	at org.apache.spark.MapOutputTracker$$anonfun$convertMapStatuses$2.apply(MapOutputTracker.scala:882)
+	at org.apache.spark.MapOutputTracker$$anonfun$convertMapStatuses$2.apply(MapOutputTracker.scala:878)
+	at scala.collection.Iterator$class.foreach(Iterator.scala:891)
+	at scala.collection.AbstractIterator.foreach(Iterator.scala:1334)
+	at org.apache.spark.MapOutputTracker$.convertMapStatuses(MapOutputTracker.scala:878)
+	at org.apache.spark.MapOutputTrackerWorker.getMapSizesByExecutorId(MapOutputTracker.scala:691)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:49)
+	at org.apache.spark.rdd.ShuffledRDD.compute(ShuffledRDD.scala:105)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:359)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:357)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1165)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.doPut(BlockManager.scala:1091)
+	at org.apache.spark.storage.BlockManager.doPutIterator(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.getOrElseUpdate(BlockManager.scala:882)
+	at org.apache.spark.rdd.RDD.getOrCompute(RDD.scala:357)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:308)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:359)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:357)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1165)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.doPut(BlockManager.scala:1091)
+	at org.apache.spark.storage.BlockManager.doPutIterator(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.getOrElseUpdate(BlockManager.scala:882)
+	at org.apache.spark.rdd.RDD.getOrCompute(RDD.scala:357)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:308)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:90)
+	at org.apache.spark.scheduler.Task.run(Task.scala:123)
+	at org.apache.spark.executor.Executor$TaskRunner$$anonfun$10.apply(Executor.scala:408)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:1360)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:414)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+
+)
+WARN TaskSetManager: Lost task 11.0 in stage 38.0 (TID 377, 172.18.0.5, executor 2): FetchFailed(null, shuffleId=2, mapId=-1, reduceId=11, message=
+org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 2
+	at org.apache.spark.MapOutputTracker$$anonfun$convertMapStatuses$2.apply(MapOutputTracker.scala:882)
+	at org.apache.spark.MapOutputTracker$$anonfun$convertMapStatuses$2.apply(MapOutputTracker.scala:878)
+	at scala.collection.Iterator$class.foreach(Iterator.scala:891)
+	at scala.collection.AbstractIterator.foreach(Iterator.scala:1334)
+	at org.apache.spark.MapOutputTracker$.convertMapStatuses(MapOutputTracker.scala:878)
+	at org.apache.spark.MapOutputTrackerWorker.getMapSizesByExecutorId(MapOutputTracker.scala:691)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:49)
+	at org.apache.spark.rdd.ShuffledRDD.compute(ShuffledRDD.scala:105)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:359)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:357)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1165)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.doPut(BlockManager.scala:1091)
+	at org.apache.spark.storage.BlockManager.doPutIterator(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.getOrElseUpdate(BlockManager.scala:882)
+	at org.apache.spark.rdd.RDD.getOrCompute(RDD.scala:357)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:308)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:359)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:357)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1165)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.doPut(BlockManager.scala:1091)
+	at org.apache.spark.storage.BlockManager.doPutIterator(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.getOrElseUpdate(BlockManager.scala:882)
+	at org.apache.spark.rdd.RDD.getOrCompute(RDD.scala:357)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:308)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:90)
+	at org.apache.spark.scheduler.Task.run(Task.scala:123)
+	at org.apache.spark.executor.Executor$TaskRunner$$anonfun$10.apply(Executor.scala:408)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:1360)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:414)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+
+)
+WARN TaskSetManager: Lost task 9.0 in stage 38.0 (TID 376, 172.18.0.5, executor 2): FetchFailed(null, shuffleId=2, mapId=-1, reduceId=9, message=
+org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 2
+	at org.apache.spark.MapOutputTracker$$anonfun$convertMapStatuses$2.apply(MapOutputTracker.scala:882)
+	at org.apache.spark.MapOutputTracker$$anonfun$convertMapStatuses$2.apply(MapOutputTracker.scala:878)
+	at scala.collection.Iterator$class.foreach(Iterator.scala:891)
+	at scala.collection.AbstractIterator.foreach(Iterator.scala:1334)
+	at org.apache.spark.MapOutputTracker$.convertMapStatuses(MapOutputTracker.scala:878)
+	at org.apache.spark.MapOutputTrackerWorker.getMapSizesByExecutorId(MapOutputTracker.scala:691)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:49)
+	at org.apache.spark.rdd.ShuffledRDD.compute(ShuffledRDD.scala:105)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:359)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:357)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1165)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.doPut(BlockManager.scala:1091)
+	at org.apache.spark.storage.BlockManager.doPutIterator(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.getOrElseUpdate(BlockManager.scala:882)
+	at org.apache.spark.rdd.RDD.getOrCompute(RDD.scala:357)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:308)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:359)
+	at org.apache.spark.rdd.RDD$$anonfun$7.apply(RDD.scala:357)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1165)
+	at org.apache.spark.storage.BlockManager$$anonfun$doPutIterator$1.apply(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.doPut(BlockManager.scala:1091)
+	at org.apache.spark.storage.BlockManager.doPutIterator(BlockManager.scala:1156)
+	at org.apache.spark.storage.BlockManager.getOrElseUpdate(BlockManager.scala:882)
+	at org.apache.spark.rdd.RDD.getOrCompute(RDD.scala:357)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:308)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:346)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:310)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:90)
+	at org.apache.spark.scheduler.Task.run(Task.scala:123)
+	at org.apache.spark.executor.Executor$TaskRunner$$anonfun$10.apply(Executor.scala:408)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:1360)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:414)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+
+)
+ERROR TaskSchedulerImpl: Lost executor 1 on 172.18.0.6: Remote RPC client disassociated. Likely due to containers exceeding thresholds, or network issues. Check driver logs for WARN messages.
+WARN TaskSetManager: Lost task 7.0 in stage 37.0 (TID 385, 172.18.0.6, executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Remote RPC client disassociated. Likely due to containers exceeding thresholds, or network issues. Check driver logs for WARN messages.
+WARN TaskSetManager: Lost task 6.0 in stage 37.0 (TID 384, 172.18.0.6, executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Remote RPC client disassociated. Likely due to containers exceeding thresholds, or network issues. Check driver logs for WARN messages.
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_10 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_0 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_8 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_15 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_9 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_3 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_10 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_13 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_15 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_15 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_14 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_3 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_14 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_14 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_13 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_10 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_13 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_1 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_34_0 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_13 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_11 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_15 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_7 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_14 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_3 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_6 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_3 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_3 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_1 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_7 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_6 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_7 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_34_2 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_10 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_1 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_6 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_4 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_55_1 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_7 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_15 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_10 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_1 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_3_7 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_13 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19_6 !
+WARN BlockManagerMasterEndpoint: No more replicas available for rdd_65_6 !
+  popularity: ghi xong, 147417 user có gợi ý (8.5s)
+
+Đã ghi /workspace/results/mahout/runs/global__all_k100/job_stats.json — tổng 259.2s
+### MAHOUT JOB DONE ###

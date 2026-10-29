@@ -1,0 +1,101 @@
+bash src/mahout/run_experiment.sh
+== bỏ qua per_user_val__all_k20 (đã có)
+== bỏ qua per_user_val__all_k50 (đã có)
+== bỏ qua per_user_val__all_k100 (đã có)
+docker compose -f docker-compose.mahout.yml exec -T -e SPLIT=per_user_val -e SIGNAL=positive -e K_INDICATOR=20 -e RUN=per_user_val__positive_k20 \
+=== RUN per_user_val__positive_k20  (split=per_user_val, signal=positive, k=20) ===
+CCO-LLR: 120.5s, nnz=592388, item có láng giềng=43944/45589
+  cco_llr: ghi xong, 150372 user có gợi ý (4.8s)
+  cooc_count: ghi xong, 150372 user có gợi ý (3.6s)
+  popularity: ghi xong, 154813 user có gợi ý (1.9s)
+Đã ghi /workspace/results/mahout/runs/per_user_val__positive_k20/job_stats.json — tổng 139.1s
+### MAHOUT JOB DONE ###
+docker compose exec -T client bash -c 'mkdir -p /data/artifacts/mahout/per_user_val__positive_k20 && \
+	  for m in cco_llr cooc_count popularity; do \
+	    hdfs dfs -getmerge /data/recommender/mahout/output/per_user_val__positive_k20/recs_$m /data/artifacts/mahout/per_user_val__positive_k20/recs_$m.txt 2>/dev/null; done; \
+	  hdfs dfs -getmerge /data/recommender/mahout/output/per_user_val__positive_k20/indicator_llr /data/artifacts/mahout/per_user_val__positive_k20/indicator_llr.txt; \
+	  rm -f /data/artifacts/mahout/per_user_val__positive_k20/.*.crc'
+2026-10-11 15:43:05,762 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+python3 src/mahout/evaluate.py --split per_user_val --run per_user_val__positive_k20
+cco_llr      P@5=0.011198 P@10=0.007154 R@10=0.059151 MAP@10=0.035788 NDCG@10=0.042648 userCov=0.9826 catCov@10=0.8966 leak=0
+cooc_count   P@5=0.010274 P@10=0.006717 R@10=0.055705 MAP@10=0.032601 NDCG@10=0.039262 userCov=0.9826 catCov@10=0.4612 leak=0
+popularity   P@5=0.002069 P@10=0.001506 R@10=0.012177 MAP@10=0.003746 NDCG@10=0.006023 userCov=1.0000 catCov@10=0.0003 leak=0
+eligible users: 125,538 — đã ghi /Users/mabu/Downloads/bigdata-recommender/results/mahout/runs/per_user_val__positive_k20/metrics.json
+docker compose -f docker-compose.mahout.yml exec -T -e SPLIT=per_user_val -e SIGNAL=positive -e K_INDICATOR=50 -e RUN=per_user_val__positive_k50 \
+=== RUN per_user_val__positive_k50  (split=per_user_val, signal=positive, k=50) ===
+CCO-LLR: 125.9s, nnz=978547, item có láng giềng=43946/45589
+  cco_llr: ghi xong, 150372 user có gợi ý (5.2s)
+  cooc_count: ghi xong, 150372 user có gợi ý (4.4s)
+  popularity: ghi xong, 154813 user có gợi ý (2.1s)
+Đã ghi /workspace/results/mahout/runs/per_user_val__positive_k50/job_stats.json — tổng 147.3s
+### MAHOUT JOB DONE ###
+docker compose exec -T client bash -c 'mkdir -p /data/artifacts/mahout/per_user_val__positive_k50 && \
+	  for m in cco_llr cooc_count popularity; do \
+	    hdfs dfs -getmerge /data/recommender/mahout/output/per_user_val__positive_k50/recs_$m /data/artifacts/mahout/per_user_val__positive_k50/recs_$m.txt 2>/dev/null; done; \
+	  hdfs dfs -getmerge /data/recommender/mahout/output/per_user_val__positive_k50/indicator_llr /data/artifacts/mahout/per_user_val__positive_k50/indicator_llr.txt; \
+	  rm -f /data/artifacts/mahout/per_user_val__positive_k50/.*.crc'
+2026-10-11 15:45:48,350 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+python3 src/mahout/evaluate.py --split per_user_val --run per_user_val__positive_k50
+cco_llr      P@5=0.011268 P@10=0.007179 R@10=0.059303 MAP@10=0.035949 NDCG@10=0.042817 userCov=0.9826 catCov@10=0.9008 leak=0
+cooc_count   P@5=0.010271 P@10=0.006761 R@10=0.056001 MAP@10=0.032684 NDCG@10=0.039393 userCov=0.9826 catCov@10=0.4743 leak=0
+popularity   P@5=0.002069 P@10=0.001506 R@10=0.012177 MAP@10=0.003746 NDCG@10=0.006023 userCov=1.0000 catCov@10=0.0003 leak=0
+eligible users: 125,538 — đã ghi /Users/mabu/Downloads/bigdata-recommender/results/mahout/runs/per_user_val__positive_k50/metrics.json
+docker compose -f docker-compose.mahout.yml exec -T -e SPLIT=per_user_val -e SIGNAL=positive -e K_INDICATOR=100 -e RUN=per_user_val__positive_k100 \
+=== RUN per_user_val__positive_k100  (split=per_user_val, signal=positive, k=100) ===
+CCO-LLR: 113.5s, nnz=1295740, item có láng giềng=43945/45589
+  cco_llr: ghi xong, 150372 user có gợi ý (6.5s)
+  cooc_count: ghi xong, 150372 user có gợi ý (6.8s)
+  popularity: ghi xong, 154813 user có gợi ý (2.2s)
+Đã ghi /workspace/results/mahout/runs/per_user_val__positive_k100/job_stats.json — tổng 138.2s
+### MAHOUT JOB DONE ###
+docker compose exec -T client bash -c 'mkdir -p /data/artifacts/mahout/per_user_val__positive_k100 && \
+	  for m in cco_llr cooc_count popularity; do \
+	    hdfs dfs -getmerge /data/recommender/mahout/output/per_user_val__positive_k100/recs_$m /data/artifacts/mahout/per_user_val__positive_k100/recs_$m.txt 2>/dev/null; done; \
+	  hdfs dfs -getmerge /data/recommender/mahout/output/per_user_val__positive_k100/indicator_llr /data/artifacts/mahout/per_user_val__positive_k100/indicator_llr.txt; \
+	  rm -f /data/artifacts/mahout/per_user_val__positive_k100/.*.crc'
+2026-10-11 15:48:22,604 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+python3 src/mahout/evaluate.py --split per_user_val --run per_user_val__positive_k100
+cco_llr      P@5=0.011321 P@10=0.007248 R@10=0.059784 MAP@10=0.035938 NDCG@10=0.042933 userCov=0.9826 catCov@10=0.9029 leak=0
+cooc_count   P@5=0.010289 P@10=0.006774 R@10=0.056127 MAP@10=0.032728 NDCG@10=0.039456 userCov=0.9826 catCov@10=0.4850 leak=0
+popularity   P@5=0.002069 P@10=0.001506 R@10=0.012177 MAP@10=0.003746 NDCG@10=0.006023 userCov=1.0000 catCov@10=0.0003 leak=0
+eligible users: 125,538 — đã ghi /Users/mabu/Downloads/bigdata-recommender/results/mahout/runs/per_user_val__positive_k100/metrics.json
+== cấu hình chọn trên validation: SIGNAL=all K=100
+docker compose -f docker-compose.mahout.yml exec -T -e SPLIT=per_user -e SIGNAL=all -e K_INDICATOR=100 -e RUN=per_user__all_k100 \
+=== RUN per_user__all_k100  (split=per_user, signal=all, k=100) ===
+CCO-LLR: 185.1s, nnz=2521505, item có láng giềng=47253/47253
+  cco_llr: ghi xong, 154813 user có gợi ý (11.3s)
+  cooc_count: ghi xong, 154813 user có gợi ý (10.3s)
+  popularity: ghi xong, 154813 user có gợi ý (3.0s)
+Đã ghi /workspace/results/mahout/runs/per_user__all_k100/job_stats.json — tổng 221.9s
+### MAHOUT JOB DONE ###
+docker compose exec -T client bash -c 'mkdir -p /data/artifacts/mahout/per_user__all_k100 && \
+	  for m in cco_llr cooc_count popularity; do \
+	    hdfs dfs -getmerge /data/recommender/mahout/output/per_user__all_k100/recs_$m /data/artifacts/mahout/per_user__all_k100/recs_$m.txt 2>/dev/null; done; \
+	  hdfs dfs -getmerge /data/recommender/mahout/output/per_user__all_k100/indicator_llr /data/artifacts/mahout/per_user__all_k100/indicator_llr.txt; \
+	  rm -f /data/artifacts/mahout/per_user__all_k100/.*.crc'
+2026-10-11 15:52:20,550 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+python3 src/mahout/evaluate.py --split per_user --run per_user__all_k100
+cco_llr      P@5=0.010918 P@10=0.007492 R@10=0.050065 MAP@10=0.027597 NDCG@10=0.035630 userCov=1.0000 catCov@10=0.8651 leak=0
+cooc_count   P@5=0.009531 P@10=0.006587 R@10=0.043892 MAP@10=0.023826 NDCG@10=0.030941 userCov=1.0000 catCov@10=0.3656 leak=0
+popularity   P@5=0.001703 P@10=0.001911 R@10=0.012145 MAP@10=0.003274 NDCG@10=0.005887 userCov=1.0000 catCov@10=0.0003 leak=0
+eligible users: 133,209 — đã ghi /Users/mabu/Downloads/bigdata-recommender/results/mahout/runs/per_user__all_k100/metrics.json
+docker compose -f docker-compose.mahout.yml exec -T -e SPLIT=global -e SIGNAL=all -e K_INDICATOR=100 -e RUN=global__all_k100 \
+=== RUN global__all_k100  (split=global, signal=all, k=100) ===
+CCO-LLR: 199.1s, nnz=3034391, item có láng giềng=46704/46711
+  cco_llr: ghi xong, 147409 user có gợi ý (11.5s)
+  cooc_count: ghi xong, 147409 user có gợi ý (12.5s)
+  popularity: ghi xong, 147417 user có gợi ý (2.1s)
+Đã ghi /workspace/results/mahout/runs/global__all_k100/job_stats.json — tổng 240.4s
+### MAHOUT JOB DONE ###
+docker compose exec -T client bash -c 'mkdir -p /data/artifacts/mahout/global__all_k100 && \
+	  for m in cco_llr cooc_count popularity; do \
+	    hdfs dfs -getmerge /data/recommender/mahout/output/global__all_k100/recs_$m /data/artifacts/mahout/global__all_k100/recs_$m.txt 2>/dev/null; done; \
+	  hdfs dfs -getmerge /data/recommender/mahout/output/global__all_k100/indicator_llr /data/artifacts/mahout/global__all_k100/indicator_llr.txt; \
+	  rm -f /data/artifacts/mahout/global__all_k100/.*.crc'
+2026-10-11 15:56:37,350 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+python3 src/mahout/evaluate.py --split global --run global__all_k100
+cco_llr      P@5=0.004291 P@10=0.003261 R@10=0.015496 MAP@10=0.006361 NDCG@10=0.010138 userCov=0.9999 catCov@10=0.8286 leak=0
+cooc_count   P@5=0.004977 P@10=0.003853 R@10=0.017829 MAP@10=0.007067 NDCG@10=0.011507 userCov=0.9999 catCov@10=0.3922 leak=0
+popularity   P@5=0.002550 P@10=0.002709 R@10=0.012821 MAP@10=0.002827 NDCG@10=0.006188 userCov=1.0000 catCov@10=0.0003 leak=0
+eligible users: 60,319 — đã ghi /Users/mabu/Downloads/bigdata-recommender/results/mahout/runs/global__all_k100/metrics.json
+đã ghi /Users/mabu/Downloads/bigdata-recommender/results/mahout/summary.json

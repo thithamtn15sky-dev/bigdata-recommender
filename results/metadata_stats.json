@@ -1,0 +1,15 @@
+{
+  "meta_lines": 590071,
+  "meta_bad_lines": 0,
+  "meta_matched_lines": 47638,
+  "duplicate_asin_lines": 37,
+  "items_5core": 47607,
+  "items_with_metadata": 47601,
+  "items_without_metadata": 6,
+  "coverage": 0.9999,
+  "with_title": 47601,
+  "with_brand": 47355,
+  "with_price": 18510,
+  "with_image": 42272,
+  "seconds": 6.0
+}

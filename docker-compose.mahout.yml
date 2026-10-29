@@ -1,0 +1,59 @@
+x-mahout: &mahout
+  image: mahout-demo:14.1
+  networks: [bigdata]
+
+services:
+  mahout-master:
+    <<: *mahout
+    container_name: mh-master
+    hostname: mahout-master
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+      --host mahout-master --port 7077 --webui-port 8080
+    ports:
+      - "8180:8080"   # Spark Master UI của cụm Mahout
+    mem_limit: 600m
+
+  mahout-worker-1:
+    <<: *mahout
+    container_name: mh-worker-1
+    hostname: mahout-worker-1
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://mahout-master:7077 --cores 2 --memory 1700m --webui-port 8081
+    ports:
+      - "8181:8081"
+    mem_limit: 2g
+    depends_on: [mahout-master]
+
+  mahout-worker-2:
+    <<: *mahout
+    container_name: mh-worker-2
+    hostname: mahout-worker-2
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://mahout-master:7077 --cores 2 --memory 1700m --webui-port 8082
+    ports:
+      - "8182:8082"
+    mem_limit: 2g
+    depends_on: [mahout-master]
+
+  mahout-driver:
+    <<: *mahout
+    container_name: mh-driver
+    hostname: mahout-driver
+    command: ["sleep", "infinity"]
+    working_dir: /workspace
+    volumes:
+      - ./src:/workspace/src:ro
+      - ./results:/workspace/results
+      - ./data/artifacts:/workspace/artifacts
+    ports:
+      - "4140:4040"   # Spark Application UI khi job đang chạy
+    mem_limit: 2600m
+    depends_on: [mahout-master, mahout-worker-1, mahout-worker-2]
+
+networks:
+  bigdata:
+    external: true
+    name: bigdata-recommender_bigdata

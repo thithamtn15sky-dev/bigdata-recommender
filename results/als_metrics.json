@@ -1,0 +1,40 @@
+{
+  "params": {
+    "rank": 3,
+    "maxIter": 10,
+    "regParam": 0.5,
+    "seed": 42,
+    "train_ratio": 0.8,
+    "K": 10,
+    "relevant_threshold": 4.0
+  },
+  "split": {
+    "mode": "global time-based",
+    "cutoff_timestamp": 1476576000,
+    "cutoff_date": "2016-10-16",
+    "train_rows": 888060,
+    "test_rows_raw": 221461,
+    "test_rows_evaluated": 164025,
+    "cold_start_dropped": 57436
+  },
+  "training_seconds": 16.0,
+  "rating_prediction": {
+    "rmse": 1.4679,
+    "mae": 1.1836,
+    "predictions_clipped_out_of_range": 5000,
+    "baseline_mean": 4.2196,
+    "baseline_rmse": 1.2783,
+    "baseline_mae": 1.0126,
+    "predictions_scored": 164025
+  },
+  "topk": {
+    "K": 10,
+    "candidates_generated": 60,
+    "users_evaluated": 60319,
+    "precision_at_10": 0.000109,
+    "recall_at_10": 0.000593,
+    "total_hits": 66,
+    "users_with_at_least_one_hit": 66
+  },
+  "total_seconds": 92.8
+}

@@ -1,0 +1,25 @@
+Spark context Web UI available at http://mahout-driver:4040
+Spark context available as 'sc' (master = spark://mahout-master:7077, app id = app-20261011152922-0000).
+Spark session available as 'spark'.
+
+                _                 _
+_ __ ___   __ _| |__   ___  _   _| |_
+ '_ ` _ \ / _` | '_ \ / _ \| | | | __|
+ | | | | (_| | | | | (_) | |_| | |_
+_| |_| |_|\__,_|_| |_|\___/ \__,_|\__|  version 0.14
+
+
+
+=== RUN per_user_val__all_k50  (split=per_user_val, signal=all, k=50) ===
+train: 626528 dòng, 154813 user, 45589 item
+A = 154813 × 45589, 626528 tương tác tín hiệu, 16 partition
+CCO-LLR: 133.0s, nnz=1232836, item có láng giềng=45588/45589
+
+=== Chấm điểm + ghi Top-N ===
+  cco_llr: ghi xong, 154813 user có gợi ý (6.5s)
+WARN TaskSetManager: Stage 17 contains a task of very large size (6727 KB). The maximum recommended task size is 100 KB.
+  cooc_count: ghi xong, 154813 user có gợi ý (5.5s)
+  popularity: ghi xong, 154813 user có gợi ý (2.1s)
+
+Đã ghi /workspace/results/mahout/runs/per_user_val__all_k50/job_stats.json — tổng 156.7s
+### MAHOUT JOB DONE ###

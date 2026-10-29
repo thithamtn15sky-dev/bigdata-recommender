@@ -1,0 +1,55 @@
+{
+  "source": "data/processed/Cell_Phones_5core.csv",
+  "dataset_checks": {
+    "ratings": 1109521,
+    "users": 154813,
+    "items": 47607,
+    "missing_values": 0,
+    "rating_min": 1.0,
+    "rating_max": 5.0,
+    "duplicate_user_item_pairs": 0
+  },
+  "schema": "user_id,item_id,rating,timestamp (no header)",
+  "splits": {
+    "per_user": {
+      "train_rows": 834816,
+      "test_rows": 274705,
+      "train_users": 154813,
+      "train_items": 47253,
+      "test_users": 154813,
+      "test_rows_cold_item": 2183,
+      "test_rows_cold_user": 0,
+      "test_relevant_warm_rows": 214252,
+      "eligible_users": 133209,
+      "matches_spark_mllib_split": true,
+      "rule": "per user: sort (timestamp, item_idx); first floor(0.8*n) -> train"
+    },
+    "per_user_val": {
+      "train_rows": 626528,
+      "test_rows": 208288,
+      "train_users": 154813,
+      "train_items": 45589,
+      "test_users": 154813,
+      "test_rows_cold_item": 3574,
+      "test_rows_cold_user": 0,
+      "test_relevant_warm_rows": 162690,
+      "eligible_users": 125538,
+      "rule": "same per-user rule applied to per_user/train"
+    },
+    "global": {
+      "train_rows": 888060,
+      "test_rows": 221461,
+      "train_users": 147417,
+      "train_items": 46711,
+      "test_users": 79440,
+      "test_rows_cold_item": 13117,
+      "test_rows_cold_user": 46232,
+      "test_relevant_warm_rows": 128668,
+      "eligible_users": 60319,
+      "rule": "timestamp <= 1476576000 -> train",
+      "cutoff_timestamp": 1476576000,
+      "cutoff_date": "2016-10-16"
+    }
+  },
+  "seconds": 5.1
+}

@@ -1,0 +1,94 @@
+x-bigdata-image: &bigdata-image
+  image: bigdata-recommender:1.0
+  env_file: [.env]
+  networks: [bigdata]
+  restart: unless-stopped
+
+services:
+
+  namenode:
+    <<: *bigdata-image
+    container_name: bd-namenode
+    hostname: namenode
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    command: ["namenode"]
+    ports:
+      - "9870:9870"   # Web UI của HDFS
+      - "9000:9000"   # RPC — Spark và lệnh hdfs kết nối qua cổng này
+    volumes:
+      - hdfs-namenode:/hadoop/dfs/name
+    mem_limit: 900m
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -report >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+
+  datanode:
+    <<: *bigdata-image
+    container_name: bd-datanode
+    hostname: datanode
+    command: ["datanode"]
+    ports:
+      - "9864:9864"   # Web UI của DataNode
+    volumes:
+      - hdfs-datanode:/hadoop/dfs/data
+    mem_limit: 1g
+    depends_on:
+      namenode:
+        condition: service_healthy
+
+  spark-master:
+    <<: *bigdata-image
+    container_name: bd-spark-master
+    hostname: spark-master
+    command: ["spark-master"]
+    ports:
+      - "8080:8080"   # Spark Master UI — xem worker đang sống
+      - "7077:7077"   # RPC để submit job
+    mem_limit: 700m
+    depends_on: [namenode]
+
+  spark-worker:
+    <<: *bigdata-image
+    container_name: bd-spark-worker
+    hostname: spark-worker
+    command: ["spark-worker"]
+    environment:
+      SPARK_MASTER_URL: spark://spark-master:7077
+      SPARK_WORKER_CORES: "4"
+      SPARK_WORKER_MEMORY: "2500m"
+    ports:
+      - "8081:8081"   # Worker UI
+    mem_limit: 3g
+    depends_on: [spark-master]
+
+  client:
+    <<: *bigdata-image
+    container_name: bd-client
+    hostname: client
+    command: ["client"]
+    ports:
+      - "4040:4040"   # Spark Application UI khi job đang chạy
+      - "8501:8501"   # dành sẵn cho dashboard Streamlit ở giai đoạn sau
+    volumes:
+      - ./data:/data
+      - ./src:/workspace/src
+      - ./scripts:/workspace/scripts
+      - ./results:/workspace/results
+      - ./notebooks:/workspace/notebooks
+    environment:
+      SPARK_MASTER_URL: spark://spark-master:7077
+    mem_limit: 1800m
+    depends_on: [spark-master, datanode]
+
+volumes:
+  hdfs-namenode:
+  hdfs-datanode:
+
+networks:
+  bigdata:
+    driver: bridge

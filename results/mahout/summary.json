@@ -1,0 +1,1131 @@
+{
+  "selection": {
+    "criterion": "NDCG@10 of cco_llr on per_user_val (ties: Recall@10)",
+    "selected": {
+      "signal": "all",
+      "k": 100
+    },
+    "best_on_validation": "per_user_val__all_k100",
+    "grid": [
+      {
+        "run": "per_user_val__all_k100",
+        "signal": "all",
+        "k": 100,
+        "ndcg_at_10": 0.045724,
+        "recall_at_10": 0.065617,
+        "precision_at_10": 0.007896,
+        "map_at_10": 0.03777,
+        "catalog_coverage_at_10": 0.91392,
+        "cco_seconds": 133.3
+      },
+      {
+        "run": "per_user_val__all_k20",
+        "signal": "all",
+        "k": 20,
+        "ndcg_at_10": 0.045588,
+        "recall_at_10": 0.065315,
+        "precision_at_10": 0.007847,
+        "map_at_10": 0.037702,
+        "catalog_coverage_at_10": 0.883421,
+        "cco_seconds": 132.2
+      },
+      {
+        "run": "per_user_val__all_k50",
+        "signal": "all",
+        "k": 50,
+        "ndcg_at_10": 0.04558,
+        "recall_at_10": 0.065196,
+        "precision_at_10": 0.007849,
+        "map_at_10": 0.037715,
+        "catalog_coverage_at_10": 0.903102,
+        "cco_seconds": 133.0
+      },
+      {
+        "run": "per_user_val__positive_k100",
+        "signal": "positive",
+        "k": 100,
+        "ndcg_at_10": 0.042933,
+        "recall_at_10": 0.059784,
+        "precision_at_10": 0.007248,
+        "map_at_10": 0.035938,
+        "catalog_coverage_at_10": 0.902913,
+        "cco_seconds": 113.5
+      },
+      {
+        "run": "per_user_val__positive_k20",
+        "signal": "positive",
+        "k": 20,
+        "ndcg_at_10": 0.042648,
+        "recall_at_10": 0.059151,
+        "precision_at_10": 0.007154,
+        "map_at_10": 0.035788,
+        "catalog_coverage_at_10": 0.896591,
+        "cco_seconds": 120.5
+      },
+      {
+        "run": "per_user_val__positive_k50",
+        "signal": "positive",
+        "k": 50,
+        "ndcg_at_10": 0.042817,
+        "recall_at_10": 0.059303,
+        "precision_at_10": 0.007179,
+        "map_at_10": 0.035949,
+        "catalog_coverage_at_10": 0.900771,
+        "cco_seconds": 125.9
+      }
+    ]
+  },
+  "final": {
+    "per_user": {
+      "run": "per_user__all_k100",
+      "metrics": {
+        "split": "per_user",
+        "run": "per_user__all_k100",
+        "relevance": "rating >= 4",
+        "ks": [
+          5,
+          10
+        ],
+        "test_rows": 274705,
+        "test_users": 154813,
+        "test_rows_excluded_cold_item": 2183,
+        "test_rows_excluded_cold_user": 0,
+        "catalog_items": 47607,
+        "train_items": 47253,
+        "models": {
+          "cco_llr": {
+            "eligible_users": 133209,
+            "users_with_recs": 133209,
+            "relevant_interactions": 214252,
+            "user_coverage": 1.0,
+            "leakage_recs_in_train": 0,
+            "precision_at_5": 0.010935,
+            "recall_at_5": 0.037096,
+            "map_at_5": 0.025803,
+            "ndcg_at_5": 0.030976,
+            "hits_at_5": 7283,
+            "distinct_items_at_5": 28962,
+            "catalog_coverage_at_5": 0.608356,
+            "catalog_coverage_train_items_at_5": 0.612913,
+            "precision_at_10": 0.007504,
+            "recall_at_10": 0.050109,
+            "map_at_10": 0.027625,
+            "ndcg_at_10": 0.035664,
+            "hits_at_10": 9996,
+            "distinct_items_at_10": 41162,
+            "catalog_coverage_at_10": 0.864621,
+            "catalog_coverage_train_items_at_10": 0.871098
+          },
+          "cooc_count": {
+            "eligible_users": 133209,
+            "users_with_recs": 133209,
+            "relevant_interactions": 214252,
+            "user_coverage": 1.0,
+            "leakage_recs_in_train": 0,
+            "precision_at_5": 0.009531,
+            "recall_at_5": 0.032277,
+            "map_at_5": 0.022202,
+            "ndcg_at_5": 0.026757,
+            "hits_at_5": 6348,
+            "distinct_items_at_5": 11966,
+            "catalog_coverage_at_5": 0.25135,
+            "catalog_coverage_train_items_at_5": 0.253233,
+            "precision_at_10": 0.006587,
+            "recall_at_10": 0.043892,
+            "map_at_10": 0.023826,
+            "ndcg_at_10": 0.030941,
+            "hits_at_10": 8774,
+            "distinct_items_at_10": 17405,
+            "catalog_coverage_at_10": 0.365597,
+            "catalog_coverage_train_items_at_10": 0.368336
+          },
+          "popularity": {
+            "eligible_users": 133209,
+            "users_with_recs": 133209,
+            "relevant_interactions": 214252,
+            "user_coverage": 1.0,
+            "leakage_recs_in_train": 0,
+            "precision_at_5": 0.001703,
+            "recall_at_5": 0.0051,
+            "map_at_5": 0.002307,
+            "ndcg_at_5": 0.003401,
+            "hits_at_5": 1134,
+            "distinct_items_at_5": 9,
+            "catalog_coverage_at_5": 0.000189,
+            "catalog_coverage_train_items_at_5": 0.00019,
+            "precision_at_10": 0.001911,
+            "recall_at_10": 0.012145,
+            "map_at_10": 0.003274,
+            "ndcg_at_10": 0.005887,
+            "hits_at_10": 2546,
+            "distinct_items_at_10": 16,
+            "catalog_coverage_at_10": 0.000336,
+            "catalog_coverage_train_items_at_10": 0.000339
+          }
+        },
+        "eval_seconds": 4.9
+      },
+      "job": {
+        "run": "per_user__all_k100",
+        "split": "per_user",
+        "signal": "all",
+        "k_indicator": 100,
+        "max_interactions": 500,
+        "topn": 20,
+        "seed": 1234,
+        "partitions": 16,
+        "mahout_version": "14.1",
+        "spark_version": "2.4.5",
+        "master": "spark://mahout-master:7077",
+        "app_id": "app-20261011170150-0010",
+        "train_rows": 834816,
+        "users": 154813,
+        "items": 47253,
+        "load_seconds": 3.3,
+        "signal_interactions": 834816,
+        "signal_users": 154813,
+        "drm_partitions": 16,
+        "cco_seconds": 175.5,
+        "llr_indicator_nnz": 2521798,
+        "llr_items_with_neighbors": 47253,
+        "cco_llr_users_with_recs": 154813,
+        "cco_llr_score_seconds": 10.5,
+        "count_indicator_seconds": 3.4,
+        "count_items_with_neighbors": 47253,
+        "count_indicator_nnz": 2537447,
+        "cooc_count_users_with_recs": 154813,
+        "cooc_count_score_seconds": 10.3,
+        "popularity_seconds": 0.3,
+        "popularity_users_with_recs": 154813,
+        "popularity_score_seconds": 1.6,
+        "executors": 2,
+        "total_seconds": 211.2,
+        "hdfs_output": "hdfs://namenode:9000/data/recommender/mahout/output/per_user__all_k100",
+        "indicator_examples": [
+          {
+            "item": "B005NF5NTK",
+            "train_ratings": 1329,
+            "llr_neighbors": [
+              {
+                "item": "B00P7N0320",
+                "llr": 55.741
+              },
+              {
+                "item": "B018JW3EOY",
+                "llr": 54.125
+              },
+              {
+                "item": "B00K4VQZCM",
+                "llr": 24.778
+              },
+              {
+                "item": "B00VH88CJ0",
+                "llr": 19.213
+              },
+              {
+                "item": "B00MNAWM92",
+                "llr": 18.338
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00P7N0320",
+                "count": 79
+              },
+              {
+                "item": "B018JW3EOY",
+                "count": 59
+              },
+              {
+                "item": "B00VH88CJ0",
+                "count": 53
+              },
+              {
+                "item": "B00EF1OGOG",
+                "count": 32
+              },
+              {
+                "item": "B00M51DDT2",
+                "count": 32
+              }
+            ]
+          },
+          {
+            "item": "B00P7N0320",
+            "train_ratings": 1318,
+            "llr_neighbors": [
+              {
+                "item": "B018JW3EOY",
+                "llr": 1650.231
+              },
+              {
+                "item": "B005NF5NTK",
+                "llr": 55.741
+              },
+              {
+                "item": "B00P933OJC",
+                "llr": 36.445
+              },
+              {
+                "item": "B00EF1OGOG",
+                "llr": 28.789
+              },
+              {
+                "item": "B00HA5RXYY",
+                "llr": 25.461
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B018JW3EOY",
+                "count": 981
+              },
+              {
+                "item": "B005NF5NTK",
+                "count": 79
+              },
+              {
+                "item": "B00VH88CJ0",
+                "count": 47
+              },
+              {
+                "item": "B00X5RV14Y",
+                "count": 46
+              },
+              {
+                "item": "B00M51DDT2",
+                "count": 40
+              }
+            ]
+          },
+          {
+            "item": "B00M51DDT2",
+            "train_ratings": 1185,
+            "llr_neighbors": [
+              {
+                "item": "B00VH8ZW02",
+                "llr": 49.058
+              },
+              {
+                "item": "B00P933OJC",
+                "llr": 34.744
+              },
+              {
+                "item": "B00EF1OGOG",
+                "llr": 31.496
+              },
+              {
+                "item": "B005NGLTZQ",
+                "llr": 28.649
+              },
+              {
+                "item": "B0066BWMNU",
+                "llr": 27.806
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00D856NOG",
+                "count": 43
+              },
+              {
+                "item": "B00P7N0320",
+                "count": 40
+              },
+              {
+                "item": "B00P933OJC",
+                "count": 39
+              },
+              {
+                "item": "B00EF1OGOG",
+                "count": 37
+              },
+              {
+                "item": "B00VH88CJ0",
+                "count": 34
+              }
+            ]
+          },
+          {
+            "item": "B00G7UY3EG",
+            "train_ratings": 1164,
+            "llr_neighbors": [
+              {
+                "item": "B00KIG49A8",
+                "llr": 55.329
+              },
+              {
+                "item": "B00IN9HI2I",
+                "llr": 39.533
+              },
+              {
+                "item": "B00H5I8MNM",
+                "llr": 38.833
+              },
+              {
+                "item": "B00KT7RHNC",
+                "llr": 35.894
+              },
+              {
+                "item": "B0126SXHCQ",
+                "llr": 24.647
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00I3UWD40",
+                "count": 47
+              },
+              {
+                "item": "B00IN9HI2I",
+                "count": 45
+              },
+              {
+                "item": "B00IGISUTG",
+                "count": 44
+              },
+              {
+                "item": "B00KIG49A8",
+                "count": 28
+              },
+              {
+                "item": "B00IZ1XJ3Q",
+                "count": 27
+              }
+            ]
+          },
+          {
+            "item": "B00VH88CJ0",
+            "train_ratings": 1161,
+            "llr_neighbors": [
+              {
+                "item": "B00VH8ZW02",
+                "llr": 96.484
+              },
+              {
+                "item": "B00UBL34UQ",
+                "llr": 79.411
+              },
+              {
+                "item": "B019PV2I3G",
+                "llr": 68.234
+              },
+              {
+                "item": "B0177NSA9A",
+                "llr": 58.508
+              },
+              {
+                "item": "B00K4VQZCM",
+                "llr": 57.869
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00X5RV14Y",
+                "count": 75
+              },
+              {
+                "item": "B019PV2I3G",
+                "count": 65
+              },
+              {
+                "item": "B00VH8ZW02",
+                "count": 61
+              },
+              {
+                "item": "B005NF5NTK",
+                "count": 53
+              },
+              {
+                "item": "B00P7N0320",
+                "count": 47
+              }
+            ]
+          },
+          {
+            "item": "B00MQSMDYU",
+            "train_ratings": 1038,
+            "llr_neighbors": [
+              {
+                "item": "B00MPIGPUY",
+                "llr": 137.472
+              },
+              {
+                "item": "B00OQ1I2C2",
+                "llr": 59.973
+              },
+              {
+                "item": "B00OZM8PBA",
+                "llr": 44.939
+              },
+              {
+                "item": "B00Y2PX4U2",
+                "llr": 39.864
+              },
+              {
+                "item": "B00RSZWK1W",
+                "llr": 34.817
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00MPIGPUY",
+                "count": 55
+              },
+              {
+                "item": "B00OQ1I2C2",
+                "count": 36
+              },
+              {
+                "item": "B00Y2PX4U2",
+                "count": 21
+              },
+              {
+                "item": "B00M51DDT2",
+                "count": 17
+              },
+              {
+                "item": "B005NF5NTK",
+                "count": 16
+              }
+            ]
+          },
+          {
+            "item": "B00QN1T6NM",
+            "train_ratings": 1030,
+            "llr_neighbors": [
+              {
+                "item": "B012HQI7AO",
+                "llr": 102.063
+              },
+              {
+                "item": "B00QN1TCDQ",
+                "llr": 98.564
+              },
+              {
+                "item": "B00ZQAR95I",
+                "llr": 83.295
+              },
+              {
+                "item": "B00JH88NHI",
+                "llr": 69.404
+              },
+              {
+                "item": "B00JYKG44S",
+                "llr": 39.308
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00JH88NHI",
+                "count": 59
+              },
+              {
+                "item": "B00QN1TCDQ",
+                "count": 53
+              },
+              {
+                "item": "B012HQI7AO",
+                "count": 34
+              },
+              {
+                "item": "B00JYKG44S",
+                "count": 26
+              },
+              {
+                "item": "B00ZQAR95I",
+                "count": 25
+              }
+            ]
+          },
+          {
+            "item": "B00X5RV14Y",
+            "train_ratings": 1020,
+            "llr_neighbors": [
+              {
+                "item": "B00VH8ZW02",
+                "llr": 114.248
+              },
+              {
+                "item": "B019PV2I3G",
+                "llr": 79.029
+              },
+              {
+                "item": "B00VH88CJ0",
+                "llr": 52.952
+              },
+              {
+                "item": "B012YUJJM8",
+                "llr": 49.68
+              },
+              {
+                "item": "B00UBL34UQ",
+                "llr": 45.999
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00VH88CJ0",
+                "count": 75
+              },
+              {
+                "item": "B019PV2I3G",
+                "count": 64
+              },
+              {
+                "item": "B00VH8ZW02",
+                "count": 49
+              },
+              {
+                "item": "B00P7N0320",
+                "count": 46
+              },
+              {
+                "item": "B018JW3EOY",
+                "count": 39
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "global": {
+      "run": "global__all_k100",
+      "metrics": {
+        "split": "global",
+        "run": "global__all_k100",
+        "relevance": "rating >= 4",
+        "ks": [
+          5,
+          10
+        ],
+        "test_rows": 221461,
+        "test_users": 79440,
+        "test_rows_excluded_cold_item": 13117,
+        "test_rows_excluded_cold_user": 46232,
+        "catalog_items": 47607,
+        "train_items": 46711,
+        "models": {
+          "cco_llr": {
+            "eligible_users": 60319,
+            "users_with_recs": 60312,
+            "relevant_interactions": 128668,
+            "user_coverage": 0.999884,
+            "leakage_recs_in_train": 0,
+            "precision_at_5": 0.004264,
+            "recall_at_5": 0.01033,
+            "map_at_5": 0.005688,
+            "ndcg_at_5": 0.00819,
+            "hits_at_5": 1286,
+            "distinct_items_at_5": 28208,
+            "catalog_coverage_at_5": 0.592518,
+            "catalog_coverage_train_items_at_5": 0.603883,
+            "precision_at_10": 0.003289,
+            "recall_at_10": 0.015624,
+            "map_at_10": 0.006333,
+            "ndcg_at_10": 0.010144,
+            "hits_at_10": 1984,
+            "distinct_items_at_10": 39455,
+            "catalog_coverage_at_10": 0.828765,
+            "catalog_coverage_train_items_at_10": 0.844662
+          },
+          "cooc_count": {
+            "eligible_users": 60319,
+            "users_with_recs": 60312,
+            "relevant_interactions": 128668,
+            "user_coverage": 0.999884,
+            "leakage_recs_in_train": 0,
+            "precision_at_5": 0.004977,
+            "recall_at_5": 0.011642,
+            "map_at_5": 0.006307,
+            "ndcg_at_5": 0.009226,
+            "hits_at_5": 1501,
+            "distinct_items_at_5": 12845,
+            "catalog_coverage_at_5": 0.269813,
+            "catalog_coverage_train_items_at_5": 0.274989,
+            "precision_at_10": 0.003853,
+            "recall_at_10": 0.017829,
+            "map_at_10": 0.007067,
+            "ndcg_at_10": 0.011507,
+            "hits_at_10": 2324,
+            "distinct_items_at_10": 18672,
+            "catalog_coverage_at_10": 0.392211,
+            "catalog_coverage_train_items_at_10": 0.399735
+          },
+          "popularity": {
+            "eligible_users": 60319,
+            "users_with_recs": 60319,
+            "relevant_interactions": 128668,
+            "user_coverage": 1.0,
+            "leakage_recs_in_train": 0,
+            "precision_at_5": 0.00255,
+            "recall_at_5": 0.005724,
+            "map_at_5": 0.002008,
+            "ndcg_at_5": 0.003622,
+            "hits_at_5": 769,
+            "distinct_items_at_5": 8,
+            "catalog_coverage_at_5": 0.000168,
+            "catalog_coverage_train_items_at_5": 0.000171,
+            "precision_at_10": 0.002709,
+            "recall_at_10": 0.012821,
+            "map_at_10": 0.002827,
+            "ndcg_at_10": 0.006188,
+            "hits_at_10": 1634,
+            "distinct_items_at_10": 14,
+            "catalog_coverage_at_10": 0.000294,
+            "catalog_coverage_train_items_at_10": 0.0003
+          }
+        },
+        "eval_seconds": 4.0
+      },
+      "job": {
+        "run": "global__all_k100",
+        "split": "global",
+        "signal": "all",
+        "k_indicator": 100,
+        "max_interactions": 500,
+        "topn": 20,
+        "seed": 1234,
+        "partitions": 16,
+        "mahout_version": "14.1",
+        "spark_version": "2.4.5",
+        "master": "spark://mahout-master:7077",
+        "app_id": "app-20261011171024-0012",
+        "train_rows": 888060,
+        "users": 147417,
+        "items": 46711,
+        "load_seconds": 3.9,
+        "signal_interactions": 888060,
+        "signal_users": 147417,
+        "drm_partitions": 16,
+        "cco_seconds": 202.5,
+        "llr_indicator_nnz": 3034524,
+        "llr_items_with_neighbors": 46704,
+        "cco_llr_users_with_recs": 147409,
+        "cco_llr_score_seconds": 14.9,
+        "count_indicator_seconds": 7.3,
+        "count_items_with_neighbors": 46704,
+        "count_indicator_nnz": 3048175,
+        "cooc_count_users_with_recs": 147409,
+        "cooc_count_score_seconds": 12.8,
+        "popularity_seconds": 0.4,
+        "popularity_users_with_recs": 147417,
+        "popularity_score_seconds": 8.5,
+        "executors": 2,
+        "total_seconds": 259.1,
+        "hdfs_output": "hdfs://namenode:9000/data/recommender/mahout/output/global__all_k100",
+        "indicator_examples": [
+          {
+            "item": "B00M51DDT2",
+            "train_ratings": 1242,
+            "llr_neighbors": [
+              {
+                "item": "B00P933OJC",
+                "llr": 43.767
+              },
+              {
+                "item": "B00K5NCI98",
+                "llr": 43.686
+              },
+              {
+                "item": "B00EF1OGOG",
+                "llr": 42.89
+              },
+              {
+                "item": "B00VH88CJ0",
+                "llr": 30.978
+              },
+              {
+                "item": "B00D856NOG",
+                "llr": 25.915
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00D856NOG",
+                "count": 49
+              },
+              {
+                "item": "B00P933OJC",
+                "count": 49
+              },
+              {
+                "item": "B00EF1OGOG",
+                "count": 41
+              },
+              {
+                "item": "B00P7N0320",
+                "count": 39
+              },
+              {
+                "item": "B00VH88CJ0",
+                "count": 38
+              }
+            ]
+          },
+          {
+            "item": "B005NF5NTK",
+            "train_ratings": 1218,
+            "llr_neighbors": [
+              {
+                "item": "B00P7N0320",
+                "llr": 30.636
+              },
+              {
+                "item": "B00M8YXV1Q",
+                "llr": 24.487
+              },
+              {
+                "item": "B00VH88CJ0",
+                "llr": 23.454
+              },
+              {
+                "item": "B00EF1OGOG",
+                "llr": 22.612
+              },
+              {
+                "item": "B018JW3EOY",
+                "llr": 18.957
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00P7N0320",
+                "count": 51
+              },
+              {
+                "item": "B018JW3EOY",
+                "count": 51
+              },
+              {
+                "item": "B00VH88CJ0",
+                "count": 46
+              },
+              {
+                "item": "B00M51DDT2",
+                "count": 34
+              },
+              {
+                "item": "B00EF1OGOG",
+                "count": 30
+              }
+            ]
+          },
+          {
+            "item": "B00QN1T6NM",
+            "train_ratings": 1065,
+            "llr_neighbors": [
+              {
+                "item": "B012HQI7AO",
+                "llr": 75.169
+              },
+              {
+                "item": "B00ZQAR95I",
+                "llr": 70.413
+              },
+              {
+                "item": "B00QN1TCDQ",
+                "llr": 63.784
+              },
+              {
+                "item": "B00JH88AJ4",
+                "llr": 58.593
+              },
+              {
+                "item": "B00JH88NHI",
+                "llr": 54.663
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00JH88NHI",
+                "count": 63
+              },
+              {
+                "item": "B00QN1TCDQ",
+                "count": 61
+              },
+              {
+                "item": "B012HQI7AO",
+                "count": 36
+              },
+              {
+                "item": "B00ZQAR95I",
+                "count": 35
+              },
+              {
+                "item": "B00JYKG44S",
+                "count": 34
+              }
+            ]
+          },
+          {
+            "item": "B00MQSMDYU",
+            "train_ratings": 1029,
+            "llr_neighbors": [
+              {
+                "item": "B00MPIGPUY",
+                "llr": 152.043
+              },
+              {
+                "item": "B00XVU4IPO",
+                "llr": 50.873
+              },
+              {
+                "item": "B00OQ1I2C2",
+                "llr": 40.785
+              },
+              {
+                "item": "B00RSZWK1W",
+                "llr": 30.543
+              },
+              {
+                "item": "B00PY1HEMM",
+                "llr": 29.366
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00MPIGPUY",
+                "count": 61
+              },
+              {
+                "item": "B00OQ1I2C2",
+                "count": 30
+              },
+              {
+                "item": "B00XVU4IPO",
+                "count": 21
+              },
+              {
+                "item": "B00Y2PX4U2",
+                "count": 20
+              },
+              {
+                "item": "B00RSZWK1W",
+                "count": 19
+              }
+            ]
+          },
+          {
+            "item": "B00G7UY3EG",
+            "train_ratings": 997,
+            "llr_neighbors": [
+              {
+                "item": "B00IN9HI2I",
+                "llr": 94.262
+              },
+              {
+                "item": "B00I3UWD40",
+                "llr": 83.797
+              },
+              {
+                "item": "B00IMU39IK",
+                "llr": 45.579
+              },
+              {
+                "item": "B00IKRHCCY",
+                "llr": 41.794
+              },
+              {
+                "item": "B00ONLSBX0",
+                "llr": 35.07
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00IN9HI2I",
+                "count": 47
+              },
+              {
+                "item": "B00I3UWD40",
+                "count": 46
+              },
+              {
+                "item": "B00IGISUTG",
+                "count": 32
+              },
+              {
+                "item": "B00KIG49A8",
+                "count": 27
+              },
+              {
+                "item": "B00IMU39IK",
+                "count": 25
+              }
+            ]
+          },
+          {
+            "item": "B00IGISUTG",
+            "train_ratings": 931,
+            "llr_neighbors": [
+              {
+                "item": "B00I3UWD40",
+                "llr": 181.373
+              },
+              {
+                "item": "B00IZ1XJ3Q",
+                "llr": 55.082
+              },
+              {
+                "item": "B00NP9IZIM",
+                "llr": 51.292
+              },
+              {
+                "item": "B00I3UWGJW",
+                "llr": 46.627
+              },
+              {
+                "item": "B00X60AYDY",
+                "llr": 46.026
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00I3UWD40",
+                "count": 96
+              },
+              {
+                "item": "B00G7UY3EG",
+                "count": 32
+              },
+              {
+                "item": "B00IZ1XJ3Q",
+                "count": 32
+              },
+              {
+                "item": "B00NP9IZIM",
+                "count": 32
+              },
+              {
+                "item": "B00BT8L2MW",
+                "count": 31
+              }
+            ]
+          },
+          {
+            "item": "B00NH12EHQ",
+            "train_ratings": 887,
+            "llr_neighbors": [
+              {
+                "item": "B00CM0PL1E",
+                "llr": 45.265
+              },
+              {
+                "item": "B005SUHPVE",
+                "llr": 22.88
+              },
+              {
+                "item": "B005UC13P4",
+                "llr": 19.806
+              },
+              {
+                "item": "B00P933OJC",
+                "llr": 19.739
+              },
+              {
+                "item": "B015MJLEUS",
+                "llr": 18.701
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00M51DDT2",
+                "count": 22
+              },
+              {
+                "item": "B00CM0PL1E",
+                "count": 17
+              },
+              {
+                "item": "B00M5JKZY0",
+                "count": 17
+              },
+              {
+                "item": "B00P933OJC",
+                "count": 17
+              },
+              {
+                "item": "B005NF5NTK",
+                "count": 16
+              }
+            ]
+          },
+          {
+            "item": "B00BT8L2MW",
+            "train_ratings": 872,
+            "llr_neighbors": [
+              {
+                "item": "B00GPAFLGW",
+                "llr": 117.57
+              },
+              {
+                "item": "B00OY57EIS",
+                "llr": 52.373
+              },
+              {
+                "item": "B00HYSFUZ6",
+                "llr": 46.216
+              },
+              {
+                "item": "B00E486Q9I",
+                "llr": 37.156
+              },
+              {
+                "item": "B00OY5T3OQ",
+                "llr": 32.779
+              }
+            ],
+            "count_neighbors": [
+              {
+                "item": "B00IGISUTG",
+                "count": 31
+              },
+              {
+                "item": "B00GPAFLGW",
+                "count": 30
+              },
+              {
+                "item": "B00NGMVD8W",
+                "count": 24
+              },
+              {
+                "item": "B00HYSFUZ6",
+                "count": 22
+              },
+              {
+                "item": "B00E486Q9I",
+                "count": 19
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "mllib_reference": {
+    "note": "Kết quả CŨ (Spark MLlib), cùng split per_user và relevance >= 4 nhưng đo trên MẪU ~20.000 user (seed 42) và chỉ có @10 — chỉ dùng làm tham chiếu, không so trực tiếp.",
+    "models": {
+      "Bias-only": {
+        "precision_at_10": 0.000217,
+        "recall_at_10": 0.001523,
+        "catalog_coverage": 0.0003
+      },
+      "Plain ALS": {
+        "precision_at_10": 2.3e-05,
+        "recall_at_10": 0.000234,
+        "catalog_coverage": 0.0037
+      },
+      "Bias + ALS residual": {
+        "precision_at_10": 0.000187,
+        "recall_at_10": 0.00124,
+        "catalog_coverage": 0.0064
+      },
+      "Implicit ALS (alpha=40)": {
+        "precision_at_10": 0.00269,
+        "recall_at_10": 0.017555,
+        "catalog_coverage": 0.0077
+      }
+    }
+  }
+}
